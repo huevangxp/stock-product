@@ -197,6 +197,22 @@ function showConfirm(title, text, onConfirm) {
 checkAuth();
 
 // Navigation Logic (for separate files)
+function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    sb.classList.toggle('open');
+}
+
+// Close sidebar on navigate or click outside
+document.addEventListener('click', (e) => {
+    const sb = document.getElementById('sidebar');
+    const toggle = document.querySelector('.menu-toggle');
+    if (window.innerWidth <= 768 && sb.classList.contains('open')) {
+        if (!sb.contains(e.target) && !toggle.contains(e.target)) {
+            sb.classList.remove('open');
+        }
+    }
+});
+
 function initNavigation() {
     const path = window.location.pathname;
     const page = path.split('/').pop().replace('.html', '') || 'index';

@@ -46,6 +46,7 @@
 
 <main id="main">
     <header id="header">
+        <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
         <div class="page-title">ລາຍງານການວິເຄາະ</div>
         <div class="header-right">
             <span id="lowStockBadge" class="badge-alert" style="display:none"></span>
@@ -69,7 +70,7 @@
 
         <div class="kpi-grid" id="reportKPIs"></div>
 
-        <div class="chart-grid" style="grid-template-columns: 1.5fr 1fr">
+        <div class="chart-grid">
             <div class="chart-card">
                 <div class="chart-title">ລາຍຮັບ ແລະ ກຳໄລ</div>
                 <div style="height:320px"><canvas id="reportChart"></canvas></div>
