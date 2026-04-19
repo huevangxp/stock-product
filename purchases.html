@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ການສັ່ງຊື້ - DHStock IMS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav id="sidebar">
+    <div class="sidebar-logo">
+        <div class="brand"><span>&#9670;</span> DHStock</div>
+        <div class="sub">ລະບົບຄຸ້ມຄອງສາງ</div>
+    </div>
+    <div class="nav-section">ເມນູຫຼັກ</div>
+    <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>ໜ້າຫຼັກ</span>
+    </a>
+    <a href="products.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>ສິນຄ້າ</span>
+    </a>
+    <a href="stock.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>ລະດັບສິນຄ້າ</span>
+    </a>
+    <div class="nav-section">ທຸລະກຳ</div>
+    <a href="purchases.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>ການສັ່ງຊື້</span>
+    </a>
+    <a href="sales.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>ການຂາຍ</span>
+    </a>
+    <div class="nav-section">ການວິເຄາະ</div>
+    <a href="reports.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>ລາຍງານ</span>
+    </a>
+    <div class="sidebar-footer">v2.0 &bull; DHStock IMS</div>
+</nav>
+
+<main id="main">
+    <header id="header">
+        <div class="page-title">ການສັ່ງຊື້</div>
+        <div class="header-right">
+            <span id="lowStockBadge" class="badge-alert" style="display:none"></span>
+            <div class="user-chip">
+                <div class="user-avatar">DH</div>
+                <span>ຜູ້ດູແລ</span>
+                <span class="logout-btn" onclick="handleLogout()">| ອອກ</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="content">
+        <div class="section-header">ບັນທຶກການສັ່ງຊື້</div>
+        <div class="section-sub">ບັນທຶກການຮັບສິນຄ້າເຂົ້າສາງຈາກຜູ້ສະໜອງ.</div>
+
+        <div style="display:grid; grid-template-columns: 350px 1fr; gap: 24px">
+            <div class="chart-card" style="height:fit-content">
+                <div class="chart-title">ຟອມບັນທຶກ</div>
+                <div class="form-grid" style="grid-template-columns: 1fr">
+                    <div class="form-group">
+                        <label>ສິນຄ້າ</label>
+                        <select id="pSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>ຜູ້ສະໜອງ</label>
+                        <input type="text" id="pSupplier" placeholder="ຊື່ຜູ້ສະໜອງ">
+                    </div>
+                    <div class="form-group">
+                        <label>ຈຳນວນ</label>
+                        <input type="number" id="pQty" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>ຕົ້ນທຶນ/ໜ່ວຍ (₭)</label>
+                        <input type="number" id="pCost" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>ວັນທີ</label>
+                        <input type="date" id="pDate">
+                    </div>
+                </div>
+                <div style="margin-top:20px; padding:16px; background:var(--bg3); border-radius:12px">
+                    <div style="font-size:12px; color:var(--text3)">ຍອດລວມທັງໝົດ:</div>
+                    <div id="pTotal" style="font-size:24px; font-weight:700; color:var(--amber)">0 ₭</div>
+                </div>
+                <button class="btn btn-primary" style="width:100%; margin-top:16px; justify-content:center" onclick="addPurchase()">ບັນທຶກການຊື້</button>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>ປະຫວັດການຈັດຊື້</h3>
+                    <div class="search-box" style="flex:unset; width:220px">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="ຄົ້ນຫາບິນ...">
+                    </div>
+                </div>
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>ວັນທີ</th>
+                            <th>ສິນຄ້າ</th>
+                            <th>ຜູ້ສະໜອງ</th>
+                            <th>ຈຳນວນ</th>
+                            <th>ຕົ້ນທຶນ</th>
+                            <th>ຍອດລວມ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchaseBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+    function initPurchases() {
+        const sel = document.getElementById('pSelect');
+        sel.innerHTML = appData.products.map(p => `<option value="${p.id}">${p.name} (ມີ: ${p.stock})</option>`).join('');
+        document.getElementById('pDate').value = fmt(new Date());
+
+        const updateVal = () => {
+            const qty = parseFloat(document.getElementById('pQty').value) || 0;
+            const cost = parseFloat(document.getElementById('pCost').value) || 0;
+            document.getElementById('pTotal').textContent = fmtCurrency(qty * cost);
+        };
+
+        document.getElementById('pQty').oninput = updateVal;
+        document.getElementById('pCost').oninput = updateVal;
+        renderPurchases();
+    }
+
+    function addPurchase() {
+        const id = parseInt(document.getElementById('pSelect').value);
+        const qty = parseInt(document.getElementById('pQty').value) || 0;
+        const cost = parseFloat(document.getElementById('pCost').value) || 0;
+        const supplier = document.getElementById('pSupplier').value;
+        const date = document.getElementById('pDate').value;
+
+        if (!qty || !cost || !supplier) return alert('ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບຖ້ວນ');
+
+        appData.purchases.push({
+            id: appData.nextId.purchase++,
+            productId: id,
+            quantity: qty,
+            unitCost: cost,
+            totalCost: qty * cost,
+            date,
+            supplier
+        });
+
+        const p = getProduct(id);
+        if (p) p.stock += qty;
+
+        saveData();
+        renderPurchases();
+        updateLowStockBadge();
+        
+        document.getElementById('pSupplier').value = '';
+        document.getElementById('pCost').value = '';
+    }
+
+    function renderPurchases() {
+        const q = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = appData.purchases.filter(p => {
+            const prod = getProduct(p.productId);
+            return (prod?.name.toLowerCase().includes(q) || p.supplier.toLowerCase().includes(q));
+        }).reverse();
+
+        document.getElementById('purchaseBody').innerHTML = filtered.map(p => {
+            const prod = getProduct(p.productId);
+            return `<tr>
+                <td>${p.date}</td>
+                <td>${prod?.name || '—'}</td>
+                <td>${p.supplier}</td>
+                <td>${p.quantity}</td>
+                <td>${fmtCurrency(p.unitCost)}</td>
+                <td style="color:var(--amber); font-weight:600">${fmtCurrency(p.totalCost)}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    document.getElementById('searchInput').oninput = renderPurchases;
+    initPurchases();
+</script>
+</body>
+</html>

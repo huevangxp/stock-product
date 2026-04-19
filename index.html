@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ແຜງຄວບຄຸມ - DHStock IMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+<nav id="sidebar">
+    <div class="sidebar-logo">
+        <div class="brand"><span>&#9670;</span> DHStock</div>
+        <div class="sub">ລະບົບຄຸ້ມຄອງສາງ</div>
+    </div>
+    <div class="nav-section">ເມນູຫຼັກ</div>
+    <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>ໜ້າຫຼັກ</span>
+    </a>
+    <a href="products.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>ສິນຄ້າ</span>
+    </a>
+    <a href="stock.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>ລະດັບສິນຄ້າ</span>
+    </a>
+    <div class="nav-section">ທຸລະກຳ</div>
+    <a href="purchases.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>ການສັ່ງຊື້</span>
+    </a>
+    <a href="sales.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>ການຂາຍ</span>
+    </a>
+    <div class="nav-section">ການວິເຄາະ</div>
+    <a href="reports.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>ລາຍງານ</span>
+    </a>
+    <div class="sidebar-footer">v2.0 &bull; DHStock IMS</div>
+</nav>
+
+<main id="main">
+    <header id="header">
+        <div class="page-title">ໜ້າຫຼັກ</div>
+        <div class="header-right">
+            <span id="lowStockBadge" class="badge-alert" style="display:none"></span>
+            <div class="user-chip">
+                <div class="user-avatar">DH</div>
+                <span>ຜູ້ດູແລ</span>
+                <span class="logout-btn" onclick="handleLogout()">| ອອກ</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="content">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="chart-grid">
+            <div class="chart-card">
+                <div class="chart-title">
+                    <span>ລາຍຮັບ ທຽບກັບ ຕົ້ນທຶນ (12 ເດືອນຫຼ້າສຸດ)</span>
+                    <span style="font-size:11px;color:var(--text3)" id="chartMonth"></span>
+                </div>
+                <div style="position:relative;height:280px"><canvas id="revenueChart"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">ຍອດຂາຍຕາມໝວດໝູ່</div>
+                <div style="position:relative;height:280px"><canvas id="categoryChart"></canvas></div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-header"><h3>ທຸລະກຳຫຼ້າສຸດ</h3></div>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>ວັນທີ</th>
+                        <th>ປະເພດ</th>
+                        <th>ສິນຄ້າ</th>
+                        <th>ຈຳນວນ</th>
+                        <th>ຍອດລວມ</th>
+                        <th>ກຳໄລ</th>
+                    </tr>
+                </thead>
+                <tbody id="recentBody"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+    let chartInstances = {};
+
+    function renderDashboard() {
+        // Calculate Data
+        const totalRevenue = appData.sales.reduce((a, s) => a + s.totalRevenue, 0);
+        const totalProfit = appData.sales.reduce((a, s) => {
+            const p = getProduct(s.productId);
+            return a + (p ? (s.unitPrice - p.buyPrice) * s.quantity : 0);
+        }, 0);
+        const stockValue = appData.products.reduce((a, p) => a + (p.stock * p.buyPrice), 0);
+        const lowStockCount = appData.products.filter(p => p.stock <= p.minStock).length;
+
+        document.getElementById('chartMonth').textContent = new Date().toLocaleString('lo-LA', { month: 'long', year: 'numeric' });
+
+        // Render KPIs
+        document.getElementById('kpiGrid').innerHTML = `
+            <div class="kpi" style="border-top: 4px solid var(--amber)">
+                <div class="kpi-label">${i18n.revenue}</div>
+                <div class="kpi-value">${fmtCurrency(totalRevenue)}</div>
+                <div class="kpi-sub">${appData.sales.length} ທຸລະກຳ</div>
+                <span class="kpi-trend up">↑ ທັງໝົດ</span>
+            </div>
+            <div class="kpi" style="border-top: 4px solid var(--green)">
+                <div class="kpi-label">${i18n.profit}</div>
+                <div class="kpi-value">${fmtCurrency(totalProfit)}</div>
+                <div class="kpi-sub">Margin: ${totalRevenue > 0 ? ((totalProfit / totalRevenue) * 100).toFixed(1) : 0}%</div>
+                <span class="kpi-trend up">↑ ${totalRevenue > 0 ? ((totalProfit / totalRevenue) * 100).toFixed(0) : 0}%</span>
+            </div>
+            <div class="kpi" style="border-top: 4px solid var(--blue)">
+                <div class="kpi-label">${i18n.inventoryValue}</div>
+                <div class="kpi-value">${fmtCurrency(stockValue)}</div>
+                <div class="kpi-sub">${appData.products.length} ລາຍການ</div>
+            </div>
+            <div class="kpi" style="border-top: 4px solid ${lowStockCount > 0 ? 'var(--red)' : 'var(--purple)'}">
+                <div class="kpi-label">${i18n.lowStock}</div>
+                <div class="kpi-value">${lowStockCount}</div>
+                <div class="kpi-sub">${lowStockCount > 0 ? 'ຕ້ອງການການຈັດການ' : 'ປົກກະຕິ'}</div>
+                ${lowStockCount > 0 ? `<span class="kpi-trend down">⚠️ ແຈ້ງເຕືອນ</span>` : ''}
+            </div>
+        `;
+
+        // Charts Logic (Simplified for demonstration)
+        const months = ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'];
+        renderChart('revenueChart', 'bar', {
+            labels: months,
+            datasets: [
+                { label: 'ລາຍຮັບ', data: [10000000, 12000000, 16000000, 9000000, 18000000, 24000000, 22000000, 30000000, 26000000, 34000000, 32000000, 38000000], backgroundColor: '#D97706', borderRadius: 6 },
+                { label: 'ຕົ້ນທຶນ', data: [6000000, 8000000, 10000000, 6000000, 12000000, 16000000, 14000000, 20000000, 18000000, 22000000, 20000000, 24000000], backgroundColor: '#E2E8F0', borderRadius: 6 }
+            ]
+        }, { scales: { y: { ticks: { callback: v => v.toLocaleString() + ' ₭' } } } });
+
+        const catMap = {};
+        appData.products.forEach(p => catMap[p.category] = (catMap[p.category] || 0) + 1);
+        renderChart('categoryChart', 'doughnut', {
+            labels: Object.keys(catMap),
+            datasets: [{ data: Object.values(catMap), backgroundColor: ['#D97706', '#2563EB', '#059669', '#7C3AED'], borderWidth: 0 }]
+        }, { cutout: '70%', plugins: { legend: { position: 'bottom' } } });
+
+        // Recent Transactions
+        const recent = [...appData.sales.map(s => ({ ...s, type: 'Sale' })), ...appData.purchases.map(p => ({ ...p, type: 'Purchase' }))]
+            .sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 8);
+
+        document.getElementById('recentBody').innerHTML = recent.map(r => {
+            const p = getProduct(r.productId);
+            const isSale = r.type === 'Sale';
+            const profit = isSale ? (r.unitPrice - p.buyPrice) * r.quantity : 0;
+            return `<tr>
+                <td>${r.date}</td>
+                <td><span class="badge ${isSale ? 'green' : 'blue'}">${isSale ? i18n.sales : i18n.purchases}</span></td>
+                <td>${p?.name || '—'}</td>
+                <td>${r.quantity}</td>
+                <td>${fmtCurrency(isSale ? r.totalRevenue : r.totalCost)}</td>
+                <td style="color:var(--green)">${isSale ? fmtCurrency(profit) : '—'}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    function renderChart(id, type, data, options = {}) {
+        const ctx = document.getElementById(id).getContext('2d');
+        if (chartInstances[id]) chartInstances[id].destroy();
+        chartInstances[id] = new Chart(ctx, {
+            type, data,
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { labels: { font: { family: 'Sora, Noto Sans Lao' } } } },
+                ...options
+            }
+        });
+    }
+
+    renderDashboard();
+</script>
+</body>
+</html>

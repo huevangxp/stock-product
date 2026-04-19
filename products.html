@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ຈັດການສິນຄ້າ - DHStock IMS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav id="sidebar">
+    <div class="sidebar-logo">
+        <div class="brand"><span>&#9670;</span> DHStock</div>
+        <div class="sub">ລະບົບຄຸ້ມຄອງສາງ</div>
+    </div>
+    <div class="nav-section">ເມນູຫຼັກ</div>
+    <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>ໜ້າຫຼັກ</span>
+    </a>
+    <a href="products.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>ສິນຄ້າ</span>
+    </a>
+    <a href="stock.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>ລະດັບສິນຄ້າ</span>
+    </a>
+    <div class="nav-section">ທຸລະກຳ</div>
+    <a href="purchases.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>ການສັ່ງຊື້</span>
+    </a>
+    <a href="sales.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>ການຂາຍ</span>
+    </a>
+    <div class="nav-section">ການວິເຄາະ</div>
+    <a href="reports.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>ລາຍງານ</span>
+    </a>
+    <div class="sidebar-footer">v2.0 &bull; DHStock IMS</div>
+</nav>
+
+<main id="main">
+    <header id="header">
+        <div class="page-title">ລາຍການສິນຄ້າ</div>
+        <div class="header-right">
+            <span id="lowStockBadge" class="badge-alert" style="display:none"></span>
+            <div class="user-chip">
+                <div class="user-avatar">DH</div>
+                <span>ຜູ້ດູແລ</span>
+                <span class="logout-btn" onclick="handleLogout()">| ອອກ</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="content">
+        <div class="section-header">ສິນຄ້າທັງໝົດ</div>
+        <div class="section-sub">ຈັດການຂໍ້ມູນສິນຄ້າ, ລາຄາ ແລະ ປະເພດສິນຄ້າຂອງທ່ານ.</div>
+
+        <div class="table-card">
+            <div class="table-header">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="ຄົ້ນຫາຊື່ສິນຄ້າ ຫຼື SKU...">
+                    </div>
+                    <select id="catFilter">
+                        <option value="">ທຸກໝວດໝູ່</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="openModal()">+ ເພີ່ມສິນຄ້າ</button>
+            </div>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>ຊື່ສິນຄ້າ</th>
+                        <th>ໝວດໝູ່</th>
+                        <th>ລາຄາຊື້</th>
+                        <th>ລາຄາຂາຍ</th>
+                        <th>ກຳໄລ (%)</th>
+                        <th>ຈຳນວນ</th>
+                        <th>ສະຖານະ</th>
+                        <th>ຈັດການ</th>
+                    </tr>
+                </thead>
+                <tbody id="productsBody"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="productModal">
+    <div class="modal">
+        <div class="modal-title">
+            <span id="modalTitle">ເພີ່ມສິນຄ້າ</span>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>ຊື່ສິນຄ້າ</label>
+                <input type="text" id="pName" placeholder="ປ້ອນຊື່ສິນຄ້າ">
+            </div>
+            <div class="form-group">
+                <label>SKU</label>
+                <input type="text" id="pSKU" placeholder="ຕົວຢ່າງ: SKU-001">
+            </div>
+            <div class="form-group">
+                <label>ໝວດໝູ່</label>
+                <input type="text" id="pCategory" placeholder="ຕົວຢ່າງ: Electronics">
+            </div>
+            <div class="form-group">
+                <label>ຈຳນວນເລີ່ມຕົ້ນ</label>
+                <input type="number" id="pStock" value="0">
+            </div>
+            <div class="form-group">
+                <label>ລາຄາຊື້ (₭)</label>
+                <input type="number" id="pBuyPrice" placeholder="0.00">
+            </div>
+            <div class="form-group">
+                <label>ລາຄາຂາຍ (₭)</label>
+                <input type="number" id="pSellPrice" placeholder="0.00">
+            </div>
+            <div class="form-group">
+                <label>ລະດັບຕ່ຳສຸດ (Min)</label>
+                <input type="number" id="pMinStock" value="10">
+            </div>
+            <div class="form-group">
+                <label>ຫົວໜ່ວຍ</label>
+                <input type="text" id="pUnit" placeholder="ຕົວຢ່າງ: pcs, kg">
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-ghost" onclick="closeModal()">ຍົກເລີກ</button>
+            <button class="btn btn-primary" onclick="saveProduct()">ບັນທຶກ</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+    let editingId = null;
+
+    function renderProducts() {
+        const q = document.getElementById('searchInput').value.toLowerCase();
+        const cat = document.getElementById('catFilter').value;
+        
+        const filtered = appData.products.filter(p => {
+            return (p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q)) && 
+                   (!cat || p.category === cat);
+        });
+
+        const catFilter = document.getElementById('catFilter');
+        const cats = [...new Set(appData.products.map(p => p.category))];
+        const currentCat = catFilter.value;
+        catFilter.innerHTML = '<option value="">ທຸກໝວດໝູ່</option>' + 
+            cats.map(c => `<option value="${c}" ${c === currentCat ? 'selected' : ''}>${c}</option>`).join('');
+
+        document.getElementById('productsBody').innerHTML = filtered.map(p => {
+            const st = getStockStatus(p);
+            const margin = (((p.sellPrice - p.buyPrice) / p.sellPrice) * 100).toFixed(1);
+            return `<tr>
+                <td>${p.sku}</td>
+                <td>${p.name}</td>
+                <td><span class="badge purple">${p.category}</span></td>
+                <td>${fmtCurrency(p.buyPrice)}</td>
+                <td>${fmtCurrency(p.sellPrice)}</td>
+                <td style="color:var(--green)">${margin}%</td>
+                <td>${p.stock} ${p.unit}</td>
+                <td><span class="badge ${st.cls}">${st.label}</span></td>
+                <td>
+                    <button class="btn btn-ghost btn-sm" onclick="editProduct(${p.id})">ແກ້ໄຂ</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">ລຶບ</button>
+                </td>
+            </tr>`;
+        }).join('');
+    }
+
+    function openModal(id = null) {
+        editingId = id;
+        document.getElementById('modalTitle').textContent = id ? 'ແກ້ໄຂສິນຄ້າ' : 'ເພີ່ມສິນຄ້າ';
+        if (id) {
+            const p = getProduct(id);
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pSKU').value = p.sku;
+            document.getElementById('pCategory').value = p.category;
+            document.getElementById('pStock').value = p.stock;
+            document.getElementById('pBuyPrice').value = p.buyPrice;
+            document.getElementById('pSellPrice').value = p.sellPrice;
+            document.getElementById('pMinStock').value = p.minStock;
+            document.getElementById('pUnit').value = p.unit;
+        } else {
+            document.querySelectorAll('input').forEach(i => i.value = '');
+            document.getElementById('pStock').value = 0;
+            document.getElementById('pMinStock').value = 10;
+        }
+        document.getElementById('productModal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('productModal').classList.remove('open'); }
+
+    function saveProduct() {
+        const data = {
+            id: editingId || appData.nextId.product++,
+            name: document.getElementById('pName').value,
+            sku: document.getElementById('pSKU').value,
+            category: document.getElementById('pCategory').value || 'ทั่วไป',
+            stock: parseInt(document.getElementById('pStock').value) || 0,
+            buyPrice: parseFloat(document.getElementById('pBuyPrice').value) || 0,
+            sellPrice: parseFloat(document.getElementById('pSellPrice').value) || 0,
+            minStock: parseInt(document.getElementById('pMinStock').value) || 10,
+            unit: document.getElementById('pUnit').value || 'pcs'
+        };
+
+        if (editingId) {
+            const idx = appData.products.findIndex(p => p.id === editingId);
+            appData.products[idx] = data;
+        } else {
+            appData.products.push(data);
+        }
+
+        saveData();
+        closeModal();
+        renderProducts();
+        updateLowStockBadge();
+    }
+
+    function deleteProduct(id) {
+        showConfirm('ຢືນຢັນການລຶບ', i18n.confirmDel, () => {
+            appData.products = appData.products.filter(p => p.id !== id);
+            saveData();
+            renderProducts();
+            updateLowStockBadge();
+        });
+    }
+
+    document.getElementById('searchInput').oninput = renderProducts;
+    document.getElementById('catFilter').onchange = renderProducts;
+
+    renderProducts();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ລະດັບສິນຄ້າ - DHStock IMS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav id="sidebar">
+    <div class="sidebar-logo">
+        <div class="brand"><span>&#9670;</span> DHStock</div>
+        <div class="sub">ລະບົບຄຸ້ມຄອງສາງ</div>
+    </div>
+    <div class="nav-section">ເມນູຫຼັກ</div>
+    <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>ໜ້າຫຼັກ</span>
+    </a>
+    <a href="products.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>ສິນຄ້າ</span>
+    </a>
+    <a href="stock.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>ລະດັບສິນຄ້າ</span>
+    </a>
+    <div class="nav-section">ທຸລະກຳ</div>
+    <a href="purchases.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>ການສັ່ງຊື້</span>
+    </a>
+    <a href="sales.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>ການຂາຍ</span>
+    </a>
+    <div class="nav-section">ການວິເຄາະ</div>
+    <a href="reports.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>ລາຍງານ</span>
+    </a>
+    <div class="sidebar-footer">v2.0 &bull; DHStock IMS</div>
+</nav>
+
+<main id="main">
+    <header id="header">
+        <div class="page-title">ລະດັບສິນຄ້າ</div>
+        <div class="header-right">
+            <span id="lowStockBadge" class="badge-alert" style="display:none"></span>
+            <div class="user-chip">
+                <div class="user-avatar">DH</div>
+                <span>ຜູ້ດູແລ</span>
+                <span class="logout-btn" onclick="handleLogout()">| ອອກ</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="content">
+        <div class="section-header">ຕິດາມສິນຄ້າຄົງສາງ</div>
+        <div class="section-sub">ກວດສອບຈຳນວນສິນຄ້າໃນສາງ ແລະ ລະດັບການແຈ້ງເຕືອນສິນຄ້າໃກ້ໝົດ.</div>
+
+        <div id="lowStockAlert" style="display:none" class="alert warning">
+            <span>&#9888;</span> ມີສິນຄ້າບາງລາຍການໃກ້ຈະໝົດແລ້ວ. ກະລຸນາກວດສອບ ແລະ ສັ່ງຊື້ຕື່ມ.
+        </div>
+
+        <div class="table-card">
+            <div class="table-header">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="ຄົ້ນຫາສິນຄ້າ...">
+                    </div>
+                    <select id="statusFilter">
+                        <option value="">ທຸກສະຖານະ</option>
+                        <option value="green">ມີໃນສາງ</option>
+                        <option value="amber">ສິນຄ້າໜ້ອຍ</option>
+                        <option value="red">ສິນຄ້າໝົດ</option>
+                    </select>
+                </div>
+                <span id="updateTime" style="font-size:12px;color:var(--text3)"></span>
+            </div>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>ຊື່ສິນຄ້າ</th>
+                        <th>ໝວດໝູ່</th>
+                        <th>ຈຳນວນທີ່ມີ</th>
+                        <th>ລະດັບຕ່ຳສຸດ</th>
+                        <th style="width:150px">ກຣາບລະດັບສິນຄ້າ</th>
+                        <th>ສະຖານະ</th>
+                        <th>ມູນຄ່າລວມ</th>
+                    </tr>
+                </thead>
+                <tbody id="stockBody"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+    function renderStock() {
+        document.getElementById('updateTime').textContent = `ອັບເດດຫຼ້າສຸດ: ${new Date().toLocaleTimeString('lo-LA')}`;
+        const q = document.getElementById('searchInput').value.toLowerCase();
+        const status = document.getElementById('statusFilter').value;
+
+        const filtered = appData.products.filter(p => {
+            const st = getStockStatus(p);
+            return (p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q)) && 
+                   (!status || st.cls === status);
+        });
+
+        const lowCount = appData.products.filter(p => p.stock <= p.minStock).length;
+        document.getElementById('lowStockAlert').style.display = lowCount > 0 ? 'flex' : 'none';
+
+        document.getElementById('stockBody').innerHTML = filtered.map(p => {
+            const st = getStockStatus(p);
+            const pct = p.minStock > 0 ? Math.min(100, (p.stock / Math.max(p.stock, p.minStock * 2)) * 100) : 100;
+            const barColor = st.cls === 'green' ? '#059669' : st.cls === 'amber' ? '#D97706' : '#DC2626';
+            
+            return `<tr>
+                <td>${p.sku}</td>
+                <td>${p.name}</td>
+                <td><span class="badge purple">${p.category}</span></td>
+                <td>${fmtNum(p.stock)} ${p.unit}</td>
+                <td>${p.minStock}</td>
+                <td>
+                    <div class="stock-bar">
+                        <div class="stock-fill" style="width:${pct}%; background:${barColor}"></div>
+                    </div>
+                </td>
+                <td><span class="badge ${st.cls}">${st.label}</span></td>
+                <td>${fmtCurrency(p.stock * p.buyPrice)}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    document.getElementById('searchInput').oninput = renderStock;
+    document.getElementById('statusFilter').onchange = renderStock;
+    renderStock();
+</script>
+</body>
+</html>

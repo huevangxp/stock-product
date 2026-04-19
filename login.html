@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ເຂົ້າສູ່ລະບົບ - DHStock IMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+        .login-card {
+            background: #fff;
+            padding: 48px;
+            border-radius: 24px;
+            width: 420px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.02);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .login-logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--amber);
+            margin-bottom: 8px;
+        }
+        .login-sub {
+            font-size: 14px;
+            color: var(--text3);
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+        .error-msg {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--red);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 500;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            margin-top: 12px;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="login-logo">&#9670; DHStock</div>
+    <div class="login-sub">ລະບົບຄຸ້ມຄອງສາງສິນຄ້າ (IMS)</div>
+
+    <div id="errorMsg" class="error-msg">ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ</div>
+
+    <div class="form-group">
+        <label>ຊື່ຜູ້ໃຊ້ (User)</label>
+        <input type="text" id="username" placeholder="ປ້ອນຊື່ຜູ້ໃຊ້..." style="width: 100%">
+    </div>
+
+    <div class="form-group">
+        <label>ລະຫັດຜ່ານ (Password)</label>
+        <input type="password" id="password" placeholder="••••••••" style="width: 100%">
+    </div>
+
+    <button class="btn btn-primary login-btn" onclick="handleLogin()">ເຂົ້າສູ່ລະບົບ</button>
+    
+    <div style="margin-top: 24px; font-size: 12px; color: var(--text3)">
+        © 2026 Dash Inventory Solution
+    </div>
+</div>
+
+<script>
+    function handleLogin() {
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+        const error = document.getElementById('errorMsg');
+
+        if (user === 'admin' && pass === 'admin123') {
+            localStorage.setItem('DHSTORE_AUTH', 'true');
+            window.location.href = 'index.html';
+        } else {
+            error.style.display = 'block';
+            setTimeout(() => { error.style.display = 'none'; }, 3000);
+        }
+    }
+
+    // Enter to login
+    document.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleLogin();
+    });
+
+    // If already logged in, redirect
+    if (localStorage.getItem('DHSTORE_AUTH') === 'true') {
+        window.location.href = 'index.html';
+    }
+</script>
+
+</body>
+</html>

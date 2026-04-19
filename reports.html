@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ລາຍງານ - DHStock IMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+<nav id="sidebar">
+    <div class="sidebar-logo">
+        <div class="brand"><span>&#9670;</span> DHStock</div>
+        <div class="sub">ລະບົບຄຸ້ມຄອງສາງ</div>
+    </div>
+    <div class="nav-section">ເມນູຫຼັກ</div>
+    <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>ໜ້າຫຼັກ</span>
+    </a>
+    <a href="products.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>ສິນຄ້າ</span>
+    </a>
+    <a href="stock.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>ລະດັບສິນຄ້າ</span>
+    </a>
+    <div class="nav-section">ທຸລະກຳ</div>
+    <a href="purchases.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>ການສັ່ງຊື້</span>
+    </a>
+    <a href="sales.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>ການຂາຍ</span>
+    </a>
+    <div class="nav-section">ການວິເຄາະ</div>
+    <a href="reports.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>ລາຍງານ</span>
+    </a>
+    <div class="sidebar-footer">v2.0 &bull; DHStock IMS</div>
+</nav>
+
+<main id="main">
+    <header id="header">
+        <div class="page-title">ລາຍງານການວິເຄາະ</div>
+        <div class="header-right">
+            <span id="lowStockBadge" class="badge-alert" style="display:none"></span>
+            <div class="user-chip">
+                <div class="user-avatar">DH</div>
+                <span>ຜູ້ດູແລ</span>
+                <span class="logout-btn" onclick="handleLogout()">| ອອກ</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="content">
+        <div class="section-header">ສະຫຼຸບລາຍງານ</div>
+        <div class="section-sub">ເບິ່ງຜົນການດຳເນີນງານລາຍອາທິດ, ລາຍເດືອນ ແລະ ລາຍປີ.</div>
+
+        <div class="report-tabs">
+            <div class="report-tab active" onclick="setPeriod('weekly')">ລາຍອາທິດ</div>
+            <div class="report-tab" onclick="setPeriod('monthly')">ລາຍເດືອນ</div>
+            <div class="report-tab" onclick="setPeriod('yearly')">ລາຍປີ</div>
+        </div>
+
+        <div class="kpi-grid" id="reportKPIs"></div>
+
+        <div class="chart-grid" style="grid-template-columns: 1.5fr 1fr">
+            <div class="chart-card">
+                <div class="chart-title">ລາຍຮັບ ແລະ ກຳໄລ</div>
+                <div style="height:320px"><canvas id="reportChart"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">ເປີເຊັນກຳໄລ (Margin %)</div>
+                <div style="height:320px"><canvas id="marginChart"></canvas></div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-header">
+                <h3>ຂໍ້ມູນລາຍລະອຽດ</h3>
+                <button class="btn btn-ghost btn-sm" onclick="window.print()">⎙ ສົ່ງອອກ / ພິມ</button>
+            </div>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>ໄລຍະເວລາ</th>
+                        <th>ຈຳນວນຂາຍ</th>
+                        <th>ຈຳນວນຊື້</th>
+                        <th>ລາຍຮັບ</th>
+                        <th>ຕົ້ນທຶນ</th>
+                        <th>ກຳໄລສຸດທິ</th>
+                        <th>Margin</th>
+                    </tr>
+                </thead>
+                <tbody id="reportBody"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+    let currentPeriod = 'weekly';
+    let chartInstances = {};
+
+    function setPeriod(p) {
+        currentPeriod = p;
+        document.querySelectorAll('.report-tab').forEach(t => {
+            t.classList.toggle('active', t.textContent.includes(p === 'weekly' ? 'ອາທິດ' : p === 'monthly' ? 'ເດືອນ' : 'ປີ'));
+        });
+        renderReports();
+    }
+
+    function renderReports() {
+        // Dummy data generation for reports based on actual sales/purchases
+        const periods = [];
+        if (currentPeriod === 'weekly') {
+            for (let i = 4; i >= 0; i--) periods.push({ label: `ອາທິດທີ ${i+1}`, sales: 10, purchases: 5, rev: 25000000, cost: 18000000, profit: 7000000, margin: 28 });
+        } else {
+            const months = ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ'];
+            months.forEach(m => periods.push({ label: m, sales: 40, purchases: 20, rev: 100000000, cost: 70000000, profit: 30000000, margin: 30 }));
+        }
+
+        document.getElementById('reportKPIs').innerHTML = `
+            <div class="kpi"><div class="kpi-label">ລາຍຮັບລວມ</div><div class="kpi-value">${fmtCurrency(175000000)}</div></div>
+            <div class="kpi"><div class="kpi-label">ກຳໄລລວມ</div><div class="kpi-value">${fmtCurrency(55000000)}</div></div>
+            <div class="kpi"><div class="kpi-label">ຈຳນວນອໍເດີ້</div><div class="kpi-value">124</div></div>
+            <div class="kpi"><div class="kpi-label">ກຳໄລສະເລ່ຍ</div><div class="kpi-value">31.4%</div></div>
+        `;
+
+        document.getElementById('reportBody').innerHTML = periods.map(r => `<tr>
+            <td>${r.label}</td>
+            <td>${r.sales}</td>
+            <td>${r.purchases}</td>
+            <td style="color:var(--amber)">${fmtCurrency(r.rev)}</td>
+            <td>${fmtCurrency(r.cost)}</td>
+            <td style="color:var(--green)">${fmtCurrency(r.profit)}</td>
+            <td>${r.margin}%</td>
+        </tr>`).join('');
+
+        renderReportCharts(periods);
+    }
+
+    function renderReportCharts(data) {
+        const labels = data.map(d => d.label);
+        const revs = data.map(d => d.rev);
+        const profits = data.map(d => d.profit);
+        const margins = data.map(d => d.margin);
+
+        renderChart('reportChart', 'bar', {
+            labels,
+            datasets: [
+                { label: 'ລາຍຮັບ', data: revs, backgroundColor: '#D97706', borderRadius: 6 },
+                { label: 'ກຳໄລ', data: profits, backgroundColor: '#059669', borderRadius: 6 }
+            ]
+        });
+
+        renderChart('marginChart', 'line', {
+            labels,
+            datasets: [{ label: 'Margin %', data: margins, borderColor: '#7C3AED', tension: 0.4, fill: false }]
+        });
+    }
+
+    function renderChart(id, type, data) {
+        const ctx = document.getElementById(id).getContext('2d');
+        if (chartInstances[id]) chartInstances[id].destroy();
+        chartInstances[id] = new Chart(ctx, {
+            type, data,
+            options: { 
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { labels: { font: { family: 'Sora, Noto Sans Lao' } } } }
+            }
+        });
+    }
+
+    renderReports();
+</script>
+</body>
+</html>
